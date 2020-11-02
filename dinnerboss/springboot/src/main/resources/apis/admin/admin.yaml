@@ -5,11 +5,11 @@ info:
   version: "1.0"
 
 paths:
-  /test/get:
+  /admin/create:
     post:
       tags:
-        - test-controller
-      operationId: getTest
+        - admin-controller
+      operationId: createAdmin
       requestBody:
         content:
           application/json:

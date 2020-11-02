@@ -32,5 +32,5 @@ servers:
 paths:
 
   #Test
-  /test/get:
-    $ref: './test/test.yaml#/paths/~1test~1get'
+  /admin/create:
+    $ref: './admin/admin.yaml#/paths/~1admin~1create'
