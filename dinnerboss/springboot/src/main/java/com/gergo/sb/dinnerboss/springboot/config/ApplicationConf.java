@@ -1,0 +1,46 @@
+package com.gergo.sb.dinnerboss.springboot.config;
+
+
+import com.gergo.sb.dinnerboss.repository.admin.AdminDaoImpl;
+import com.gergo.sb.dinnerboss.repository.admin.AdminDaoMapper;
+import com.gergo.sb.dinnerboss.serviceapi.service.admin.AdminServiceApi;
+import com.gergo.sb.dinnerboss.serviceapiimpl.service.admin.dao.AdminDao;
+import com.gergo.sb.dinnerboss.serviceapiimpl.service.admin.dao.AdminServiceApiImpl;
+import com.gergo.sb.dinnerboss.springboot.api.TestApiDelegate;
+import com.gergo.sb.dinnerboss.springboot.service.AdminService;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class ApplicationConf {
+
+    /*
+        Service
+     */
+//    @Bean
+//    public AdminService adminService(AccountDao accountDao, DeviceDao deviceDao) {
+//        return new AccountServiceImpl(accountDao, deviceDao);
+//    }
+
+    @Bean
+    TestApiDelegate testApiDelegate(AdminServiceApi adminServiceApi){
+        return new AdminService(adminServiceApi);
+    }
+
+    /*
+        Dao
+     */
+    @Bean
+    public AdminDao adminDao(AdminDaoMapper adminDaoMapper) {
+        return new AdminDaoImpl(adminDaoMapper);
+    }
+
+
+    /*
+        End of dao
+     */
+    @Bean
+    AdminServiceApi adminServiceApi(AdminDao adminDao) {
+        return new AdminServiceApiImpl(adminDao);
+    }
+}
