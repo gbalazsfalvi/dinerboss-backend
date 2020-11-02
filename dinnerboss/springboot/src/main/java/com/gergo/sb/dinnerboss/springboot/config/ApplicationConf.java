@@ -6,7 +6,7 @@ import com.gergo.sb.dinnerboss.repository.admin.AdminDaoMapper;
 import com.gergo.sb.dinnerboss.serviceapi.service.admin.AdminServiceApi;
 import com.gergo.sb.dinnerboss.serviceapiimpl.service.admin.dao.AdminDao;
 import com.gergo.sb.dinnerboss.serviceapiimpl.service.admin.dao.AdminServiceApiImpl;
-import com.gergo.sb.dinnerboss.springboot.api.TestApiDelegate;
+import com.gergo.sb.dinnerboss.springboot.api.AdminApiDelegate;
 import com.gergo.sb.dinnerboss.springboot.service.AdminService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -23,7 +23,7 @@ public class ApplicationConf {
 //    }
 
     @Bean
-    TestApiDelegate testApiDelegate(AdminServiceApi adminServiceApi){
+    AdminApiDelegate testApiDelegate(AdminServiceApi adminServiceApi){
         return new AdminService(adminServiceApi);
     }
 
