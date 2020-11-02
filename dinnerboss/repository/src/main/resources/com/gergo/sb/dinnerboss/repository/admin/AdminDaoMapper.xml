@@ -17,4 +17,18 @@
                    #{password},
                    #{pincode})
     </insert>
+    <select id="get" resultMap="accountMap">
+        SELECT *
+        FROM SUPERADMIN s WHERE 1=1
+        <if test="email != null">
+            AND s.EMAIL = #{email}
+        </if>
+    </select>
+
+    <resultMap id="accountMap" type="com.gergo.sb.dinnerboss.serviceapi.service.admin.Admin">
+        <id property="id" column="ID"/>
+        <result property="email" column="EMAIL"/>
+        <result property="lastName" column="LAST_NAME"/>
+        <result property="firstName" column="FIRST_NAME"/>
+    </resultMap>
 </mapper>

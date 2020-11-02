@@ -34,3 +34,5 @@ paths:
   #Test
   /admin/create:
     $ref: './admin/admin.yaml#/paths/~1admin~1create'
+  /admin/getbyemail:
+    $ref: './admin/admin.yaml#/paths/~1admin~1getbyemail'

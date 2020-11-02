@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import javax.validation.ConstraintViolationException;
 
-@ControllerAdvice(basePackages = "com.gergo.sb.dinnerboss.springboot.service")
+@ControllerAdvice(basePackages = "com.gergo.sb.dinnerboss.springboot.api")
 public class RestValidationExceptionHandler {
     private static final Logger logger = LoggerFactory.getLogger(com.gergo.sb.dinnerboss.springboot.service.RestValidationExceptionHandler.class);
 

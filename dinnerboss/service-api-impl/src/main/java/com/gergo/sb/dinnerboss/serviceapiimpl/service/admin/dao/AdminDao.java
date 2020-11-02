@@ -7,4 +7,6 @@ import com.gergo.sb.dinnerboss.serviceapi.service.admin.CreateAdminDO;
 public interface AdminDao {
 
     void create(CreateAdminDO createAdminDO);
+
+    Admin get(String email);
 }
