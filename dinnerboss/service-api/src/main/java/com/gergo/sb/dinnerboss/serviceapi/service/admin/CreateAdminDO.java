@@ -67,4 +67,5 @@ public class CreateAdminDO {
     public void setPincode(Long pincode) {
         this.pincode = pincode;
     }
+
 }

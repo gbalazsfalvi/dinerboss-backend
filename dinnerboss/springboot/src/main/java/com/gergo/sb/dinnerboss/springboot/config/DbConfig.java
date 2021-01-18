@@ -1,6 +1,8 @@
 package com.gergo.sb.dinnerboss.springboot.config;
 
 import com.gergo.sb.dinnerboss.repository.admin.AdminDaoMapper;
+import com.gergo.sb.dinnerboss.repository.admin.AdminSessionDaoMapper;
+import com.gergo.sb.dinnerboss.repository.auth.AuthDaoMapper;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.SqlSessionTemplate;
@@ -57,6 +59,14 @@ public class DbConfig {
     @Bean
     public AdminDaoMapper adminDaoMapperDaoMapper(SqlSessionTemplate sqlSessionTemplate) {
         return sqlSessionTemplate.getMapper(AdminDaoMapper.class);
+    }
+    @Bean
+    public AdminSessionDaoMapper adminSessionDaoMapper(SqlSessionTemplate sqlSessionTemplate) {
+        return sqlSessionTemplate.getMapper(AdminSessionDaoMapper.class);
+    }
+    @Bean
+    public AuthDaoMapper authDaoMapper(SqlSessionTemplate sqlSessionTemplate) {
+        return sqlSessionTemplate.getMapper(AuthDaoMapper.class);
     }
 
 

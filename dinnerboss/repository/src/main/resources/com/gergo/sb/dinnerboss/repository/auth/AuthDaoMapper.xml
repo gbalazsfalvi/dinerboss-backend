@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gergo.sb.dinnerboss.repository.auth.AuthDaoMapper">
+
+
+    <select id="checkPassword" resultMap="accountMap">
+        SELECT *
+        FROM SUPERADMIN s WHERE 1=1
+        <if test="adminEmail != null ">
+            AND s.EMAIL = #{adminEmail}
+        </if>
+    </select>
+
+    <resultMap id="accountMap" type="com.gergo.sb.dinnerboss.serviceapi.service.auth.RemoteAdminProfile">
+        <id property="id" column="ID"/>
+        <result property="password" column="PASSWORD"/>
+        <result property="pincode" column="PINCODE"/>
+        <result property="email" column="EMAIL"/>
+        <result property="lastName" column="LAST_NAME"/>
+        <result property="firstName" column="FIRST_NAME"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gergo.sb.dinnerboss.repository.admin.AdminSessionDaoMapper">
+    <insert id="insert">
+        INSERT INTO ADMIN_SESSION (SESSION_ID,
+                                       ADMIN_EMAIL,
+                                       EXPIRY)
+        VALUES (#{session.sessionId},
+                #{session.adminEmail},
+                #{session.expiry})
+    </insert>
+
+    <delete id="removeExpiredSessions">
+        DELETE
+        FROM ADMIN_SESSION
+        WHERE EXPIRY &lt; CURRENT_TIMESTAMP
+    </delete>
+    <select id="findBySessionId" resultMap="adminSessionMap">
+        SELECT *
+        FROM ADMIN_SESSION
+        WHERE SESSION_ID=#{sessionId}
+    </select>
+    <resultMap id="adminSessionMap" type="com.gergo.sb.dinnerboss.serviceapi.service.admin.AdminSessionDO">
+        <id property="id" column="ID"/>
+        <result property="adminEmail" column="ADMIN_EMAIL"/>
+        <result property="sessionId" column="SESSION_ID"/>
+        <result property="expiry" column="EXPIRY"/>
+    </resultMap>
+</mapper>

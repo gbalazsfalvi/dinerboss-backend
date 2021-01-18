@@ -59,7 +59,11 @@
             <artifactId>javax.persistence-api</artifactId>
         </dependency>
         <!-- endregion -->
-
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+            <version>${spring-boot.version}</version>
+        </dependency>
         <!--region SPRINGBOOT-->
         <dependency>
             <groupId>org.springframework.boot</groupId>

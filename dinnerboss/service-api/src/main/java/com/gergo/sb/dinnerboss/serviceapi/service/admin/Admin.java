@@ -9,6 +9,9 @@ public class Admin {
 
     private String email;
 
+    public Admin() {
+    }
+
     public Admin(String id, String firstName, String lastName, String email) {
         this.id = id;
         this.firstName = firstName;

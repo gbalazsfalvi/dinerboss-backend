@@ -5,5 +5,8 @@
     <mappers>
         <mapper class="com.gergo.sb.dinnerboss.repository.account.AccountDaoMapper"/>
         <mapper class="com.gergo.sb.dinnerboss.repository.admin.AdminDaoMapper"/>
+        <mapper class="com.gergo.sb.dinnerboss.repository.admin.AdminSessionDaoMapper"/>
+        <mapper class="com.gergo.sb.dinnerboss.repository.auth.AuthDaoMapper"/>
+
     </mappers>
 </configuration>
