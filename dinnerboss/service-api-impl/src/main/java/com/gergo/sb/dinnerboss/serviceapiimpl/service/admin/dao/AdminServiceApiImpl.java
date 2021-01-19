@@ -29,6 +29,9 @@ public class AdminServiceApiImpl implements AdminServiceApi {
     @Log
     public GetRemoteAdminResponse getAdmin(String email) {
         var response = adminDao.get(email);
+        if (response == null) {
+            throw new UserExistException();
+        }
         return new GetRemoteAdminResponse(0,response);
     }
 

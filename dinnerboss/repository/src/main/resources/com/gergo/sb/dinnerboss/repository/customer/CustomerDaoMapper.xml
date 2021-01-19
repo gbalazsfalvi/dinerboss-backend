@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gergo.sb.dinnerboss.repository.customer.CustomerDaoMapper">
+
+
+
+    <insert id="create">
+        INSERT INTO CUSTOMER (
+            TITLE,
+            FIRST_NAME,
+            LAST_NAME,
+            EMAIL,
+            PHONE_NUMBER,
+            CREATED,
+            STATUS,
+            PASSWORD
+        )
+        VALUES (
+                   #{title},
+                   #{firstName},
+                   #{lastName},
+                   #{email},
+                   #{phoneNumber},
+                   now(),
+                   0,
+                   #{password})
+    </insert>
+    <select id="getByEmail" resultMap="accountMap">
+        SELECT *
+        FROM CUSTOMER c WHERE 1=1
+        <if test="email != null">
+            AND c.EMAIL = #{email}
+        </if>
+    </select>
+    <select id="page" resultMap="pagedCustomerMap">
+        SELECT *
+        FROM CUSTOMER c
+        <include refid="SEARCH_PARAMS"/>
+        <include refid="SORT"/>
+        LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+    </select>
+    <select id="count" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM CUSTOMER c
+        <include refid="SEARCH_PARAMS"/>
+    </select>
+
+    <sql id="SEARCH_PARAMS">
+        WHERE 1=1
+        <if test="param != null and param.email != null">
+            AND c.EMAIL LIKE #{param.email}
+        </if>
+        <if test="param != null and param.value != null">
+            AND (
+            c.ID LIKE CONCAT('%',#{param.value},'%')
+            OR c.EMAIL LIKE CONCAT('%',#{param.value},'%')
+            )
+        </if>
+    </sql>
+    <sql id="SORT">
+        <if test="page.orderBy != null">
+            <choose>
+                <when test="page.orderBy == 'email'">
+                    ORDER BY c.EMAIL
+                </when>
+            </choose>
+        </if>
+        <if test="page.orderBy == 'email'">
+            <choose>
+                <when test="page.direction == 'asc' or page.direction == 'ASC'">ASC</when>
+                <when test="page.direction == 'desc' or page.direction == 'DESC'">DESC</when>
+            </choose>
+        </if>
+    </sql>
+    <resultMap id="pagedCustomerMap" type="com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerProfileDO">
+        <id property="id" column="ID"/>
+        <result property="title" column="TITLE"/>
+        <result property="status" column="STATUS"/>
+        <result property="phoneNumber" column="PHONE_NUMBER"/>
+        <result property="email" column="EMAIL"/>
+        <result property="lastName" column="LAST_NAME"/>
+        <result property="firstName" column="FIRST_NAME"/>
+    </resultMap>
+    <resultMap id="accountMap" type="com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerProfileDO">
+        <id property="id" column="ID"/>
+        <result property="title" column="TITLE"/>
+        <result property="status" column="STATUS"/>
+        <result property="phoneNumber" column="PHONE_NUMBER"/>
+        <result property="email" column="EMAIL"/>
+        <result property="lastName" column="LAST_NAME"/>
+        <result property="firstName" column="FIRST_NAME"/>
+    </resultMap>
+</mapper>

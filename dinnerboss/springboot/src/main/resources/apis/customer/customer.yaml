@@ -132,20 +132,8 @@ components:
     CreateCustomerRequest:
       type: object
       properties:
-        title:
-          $ref: '../common/common.yaml#/components/schemas/title'
-        firstName:
-          $ref: '../common/common.yaml#/components/schemas/name'
-        lastName:
-          $ref: '../common/common.yaml#/components/schemas/name'
-        status:
-          $ref: '../common/common.yaml#/components/schemas/CustomerStatus'
-        phoneNumber:
-          $ref: '../common/common.yaml#/components/schemas/mobilePhoneNumber'
-        password:
-          $ref: '../common/common.yaml#/components/schemas/password'
-        email:
-          $ref: '../common/common.yaml#/components/schemas/email'
+        customer:
+          $ref: '#/components/schemas/CreateCustomerDTO'
     CreateCustomerResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
@@ -153,22 +141,9 @@ components:
     ModifyCustomerRequest:
       type: object
       properties:
-        id:
-          $ref: '../common/common.yaml#/components/schemas/id'
-        title:
-          $ref: '../common/common.yaml#/components/schemas/title'
-        firstName:
-          $ref: '../common/common.yaml#/components/schemas/name'
-        lastName:
-          $ref: '../common/common.yaml#/components/schemas/name'
-        status:
-          $ref: '../common/common.yaml#/components/schemas/CustomerStatus'
-        phoneNumber:
-          $ref: '../common/common.yaml#/components/schemas/mobilePhoneNumber'
-        password:
-          $ref: '../common/common.yaml#/components/schemas/password'
-        email:
-          $ref: '../common/common.yaml#/components/schemas/email'
+        customer:
+          $ref: '#/components/schemas/CustomerProfileDTO'
+
     ModifyCustomerResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
@@ -201,6 +176,23 @@ components:
           $ref: '../common/common.yaml#/components/schemas/password'
         email:
           $ref: '../common/common.yaml#/components/schemas/email'
+    CreateCustomerDTO:
+      type: object
+      properties:
+        title:
+          $ref: '../common/common.yaml#/components/schemas/title'
+        firstName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        lastName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        status:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        phoneNumber:
+          $ref: '../common/common.yaml#/components/schemas/mobilePhoneNumber'
+        password:
+          $ref: '../common/common.yaml#/components/schemas/password'
+        email:
+          $ref: '../common/common.yaml#/components/schemas/email'
     CustomerProfileDTO:
       type: object
       properties:
@@ -213,7 +205,7 @@ components:
         lastName:
           $ref: '../common/common.yaml#/components/schemas/name'
         status:
-          $ref: '../common/common.yaml#/components/schemas/CustomerStatus'
+          $ref: '../common/common.yaml#/components/schemas/id'
         phoneNumber:
           $ref: '../common/common.yaml#/components/schemas/mobilePhoneNumber'
         email:
