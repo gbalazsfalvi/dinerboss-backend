@@ -7,4 +7,5 @@ import java.util.Optional;
 
 public interface AdminAuthenticator {
     Optional<CreateAdminDO> authenticate(String adminId, String password);
+
 }

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gergo.sb.dinnerboss.repository.storage.StorageDaoMapper">
+
+    <insert id="create">
+        INSERT INTO STORAGE (STORE_ID)
+        VALUES (#{storeId});
+    </insert>
+    <insert id="registerCommodity">
+        INSERT INTO COMMODITY_REGISTRATION (DATE,
+                                            COM_ID,
+                                            STORAGE_ID,
+                                            CUSTOMER_ID,
+                                            QUANTITY,
+                                            `IN`)
+        VALUES (now(),
+                #{valueId},
+                #{storageId},
+                #{customerId},
+                #{quantity},
+                #{in});
+    </insert>
+    <insert id="registerTool">
+        INSERT INTO TOOL_REGISTRATION (DATE,
+                                            COM_ID,
+                                            STORAGE_ID,
+                                            CUSTOMER_ID,
+                                            QUANTITY,
+                                            `IN`)
+        VALUES (now(),
+                #{valueId},
+                #{storageId},
+                #{customerId},
+                #{quantity},
+                #{in});
+    </insert>
+    <delete id="delete">
+        DELETE
+        FROM STORAGE
+        WHERE ID = #{id}
+    </delete>
+    <select id="page" resultMap="CommRegMap">
+        SELECT *
+        FROM COMMODITY_REGISTRATION s
+        <include refid="SEARCH_PARAMS"/>
+        <include refid="SORT"/>
+        LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+    </select>
+    <select id="getCommodityById"
+            resultMap="commodityMap">
+        SELECT *
+        FROM COMMODITY c WHERE 1=1
+        <if test="comId != null">
+            AND c.ID = #{comId}
+        </if>
+    </select>
+    <select id="getCustomerById"
+            resultMap="accountMap">
+        SELECT *
+        FROM CUSTOMER c WHERE 1=1
+        <if test="customerId != null">
+            AND c.ID = #{customerId}
+        </if>
+    </select>
+    <select id="count" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM COMMODITY_REGISTRATION s
+        <include refid="SEARCH_PARAMS"/>
+    </select>
+    <select id="pageToolReg" resultMap="CommRegMap">
+        SELECT *
+        FROM TOOL_REGISTRATION s
+        <include refid="SEARCH_PARAMS"/>
+        <include refid="SORT"/>
+        LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+    </select>
+    <select id="getToolById" resultMap="commodityMap">
+        SELECT *
+        FROM TOOL c WHERE 1=1
+        <if test="comId != null">
+            AND c.ID = #{comId}
+        </if>
+    </select>
+    <select id="getCommIdsByStorageId" resultType="java.lang.Long">
+        SELECT c.COM_ID
+        FROM COMMODITY_REGISTRATION c WHERE
+        1=1
+        <if test="storageId != null">
+            AND c.STORAGE_ID = #{storageId}
+        </if> GROUP BY COM_ID
+    </select>
+    <select id="getInValues" resultType="java.lang.Long">
+        SELECT SUM(QUANTITY) FROM COMMODITY_REGISTRATION c WHERE
+        1=1
+        <if test="comId != null">
+            AND c.COM_ID = #{comId} AND c.IN = true;
+        </if>
+    </select>
+    <select id="getOutValues" resultType="java.lang.Long">
+        SELECT SUM(QUANTITY) FROM COMMODITY_REGISTRATION c WHERE
+        1=1
+        <if test="comId != null">
+            AND c.COM_ID = #{comId} AND c.IN = false;
+        </if>
+    </select>
+    <select id="getToolIdsByStorageId" resultType="java.lang.Long">
+        SELECT c.COM_ID
+        FROM TOOL_REGISTRATION c WHERE
+        1=1
+        <if test="storageId != null">
+            AND c.STORAGE_ID = #{storageId}
+        </if> GROUP BY COM_ID
+    </select>
+    <select id="getToolInValues" resultType="java.lang.Long">
+        SELECT SUM(QUANTITY) FROM TOOL_REGISTRATION c WHERE
+        1=1
+        <if test="comId != null">
+            AND c.COM_ID = #{comId} AND c.IN = true;
+        </if>
+    </select>
+    <select id="getToolOutValues" resultType="java.lang.Long">
+        SELECT SUM(QUANTITY) FROM TOOL_REGISTRATION c WHERE
+        1=1
+        <if test="comId != null">
+            AND c.COM_ID = #{comId} AND c.IN = false;
+        </if>
+    </select>
+    <sql id="SEARCH_PARAMS">
+        WHERE 1=1
+
+        <if test="param != null and param.storageIds != null">
+            AND s.STORAGE_ID IN
+            <foreach collection="param.storageIds" open="(" item="storageId" separator="," close=")">#{storageId}
+            </foreach>
+        </if>
+        <if test="param != null and param.commodityIds != null">
+            AND s.COM_ID IN
+            <foreach collection="param.commodityIds" open="(" item="commodityId" separator="," close=")">
+                #{commodityId}
+            </foreach>
+        </if>
+        <if test="param != null and param.customerIds != null">
+            AND s.CUSTOMER_ID IN
+            <foreach collection="param.customerIds" open="(" item="customerId" separator="," close=")">#{customerId}
+            </foreach>
+        </if>
+        <if test="param != null and param.value != null">
+            AND (
+            s.ID LIKE CONCAT('%',#{param.value},'%')
+            OR s.NAME LIKE CONCAT('%',#{param.value},'%')
+            )
+        </if>
+    </sql>
+
+    <sql id="SORT">
+        <if test="page.orderBy != null">
+            <choose>
+                <when test="page.orderBy == 'date'">
+                    ORDER BY s.DATE
+                </when>
+            </choose>
+        </if>
+        <if test="page.orderBy == 'date'">
+            <choose>
+                <when test="page.direction == 'asc' or page.direction == 'ASC'">ASC</when>
+                <when test="page.direction == 'desc' or page.direction == 'DESC'">DESC</when>
+            </choose>
+        </if>
+    </sql>
+    <resultMap id="CommRegMap" type="com.gergo.sb.dinnerboss.serviceapi.service.storage.RemoteCommodityRegDO">
+        <id property="id" column="ID"/>
+        <result property="date" column="DATE"/>
+        <result property="quantity" column="QUANTITY"/>
+        <result property="in" column="IN"/>
+        <result property="storageId" column="STORAGE_ID"/>
+        <result property="customerId" column="CUSTOMER_ID"/>
+        <result property="comId" column="COM_ID"/>
+    </resultMap>
+    <resultMap id="commodityMap" type="com.gergo.sb.dinnerboss.serviceapi.service.commodity.CommodityDO">
+        <id property="id" column="ID"/>
+        <result property="name" column="NAME"/>
+        <result property="warranty" column="WARRANTY"/>
+        <result property="unit" column="UNIT"/>
+        <result property="purchasePrice" column="PURCHASE_PRICE"/>
+        <result property="compId" column="COMPANY_ID"/>
+    </resultMap>
+    <resultMap id="accountMap" type="com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerProfileDO">
+        <id property="id" column="ID"/>
+        <result property="title" column="TITLE"/>
+        <result property="status" column="STATUS"/>
+        <result property="phoneNumber" column="PHONE_NUMBER"/>
+        <result property="email" column="EMAIL"/>
+        <result property="lastName" column="LAST_NAME"/>
+        <result property="firstName" column="FIRST_NAME"/>
+    </resultMap>
+</mapper>

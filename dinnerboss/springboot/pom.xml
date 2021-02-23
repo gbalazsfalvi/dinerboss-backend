@@ -80,10 +80,10 @@
             <artifactId>spring-boot-starter-data-jpa</artifactId>
             <version>${spring-boot.version}</version>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>org.springframework</groupId>-->
-<!--            <artifactId>spring-core</artifactId>-->
-<!--        </dependency>-->
+        <!--        <dependency>-->
+        <!--            <groupId>org.springframework</groupId>-->
+        <!--            <artifactId>spring-core</artifactId>-->
+        <!--        </dependency>-->
         <!-- endregion -->
         <dependency>
             <groupId>mysql</groupId>
@@ -175,6 +175,20 @@
                 <!-- RELEASE_VERSION -->
                 <version>4.2.3</version>
                 <executions>
+                    <execution>
+                        <id>generate-api-asciidocs</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <inputSpec>${project.basedir}/src/main/resources/apis/apis.yaml</inputSpec>
+                            <generatorName>asciidoc</generatorName>
+                            <output>${project.basedir}/target/docs/asciidocs</output>
+                            <configOptions>
+                                <prependFormOrBodyParameters>true</prependFormOrBodyParameters>
+                            </configOptions>
+                        </configuration>
+                    </execution>
                     <execution>
                         <id>base</id>
                         <goals>

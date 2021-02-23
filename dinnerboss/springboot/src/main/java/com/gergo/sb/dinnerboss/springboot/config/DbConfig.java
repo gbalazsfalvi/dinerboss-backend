@@ -3,7 +3,11 @@ package com.gergo.sb.dinnerboss.springboot.config;
 import com.gergo.sb.dinnerboss.repository.admin.AdminDaoMapper;
 import com.gergo.sb.dinnerboss.repository.admin.AdminSessionDaoMapper;
 import com.gergo.sb.dinnerboss.repository.auth.AuthDaoMapper;
+import com.gergo.sb.dinnerboss.repository.commodity.CommodityDaoMapper;
+import com.gergo.sb.dinnerboss.repository.company.CompanyDaoMapper;
 import com.gergo.sb.dinnerboss.repository.customer.CustomerDaoMapper;
+import com.gergo.sb.dinnerboss.repository.storage.StorageDaoMapper;
+import com.gergo.sb.dinnerboss.repository.store.StoreDaoMapper;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.SqlSessionTemplate;
@@ -73,5 +77,21 @@ public class DbConfig {
     public CustomerDaoMapper customerDaoMapper(SqlSessionTemplate sqlSessionTemplate) {
         return sqlSessionTemplate.getMapper(CustomerDaoMapper.class);
     }
+    @Bean
+    public CompanyDaoMapper companyDaoMapper(SqlSessionTemplate sqlSessionTemplate) {
+        return sqlSessionTemplate.getMapper(CompanyDaoMapper.class);
+    }
 
+    @Bean
+    public StoreDaoMapper storeDaoMapper(SqlSessionTemplate sqlSessionTemplate) {
+        return sqlSessionTemplate.getMapper(StoreDaoMapper.class);
+    }
+    @Bean
+    public CommodityDaoMapper commodityDaoMapper(SqlSessionTemplate sqlSessionTemplate) {
+        return sqlSessionTemplate.getMapper(CommodityDaoMapper.class);
+    }
+    @Bean
+    public StorageDaoMapper storageDaoMapper(SqlSessionTemplate sqlSessionTemplate) {
+        return sqlSessionTemplate.getMapper(StorageDaoMapper.class);
+    }
 }

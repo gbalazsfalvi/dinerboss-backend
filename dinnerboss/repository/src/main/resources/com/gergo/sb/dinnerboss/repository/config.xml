@@ -8,6 +8,11 @@
         <mapper class="com.gergo.sb.dinnerboss.repository.admin.AdminSessionDaoMapper"/>
         <mapper class="com.gergo.sb.dinnerboss.repository.auth.AuthDaoMapper"/>
         <mapper class="com.gergo.sb.dinnerboss.repository.customer.CustomerDaoMapper"/>
-
+        <mapper class="com.gergo.sb.dinnerboss.repository.company.CompanyDaoMapper"/>
+        <mapper class="com.gergo.sb.dinnerboss.repository.store.StoreDaoMapper"/>
+        <mapper class="com.gergo.sb.dinnerboss.repository.commodity.CommodityDaoMapper"/>
+        <mapper class="com.gergo.sb.dinnerboss.repository.storage.StorageDaoMapper"/>
     </mappers>
 </configuration>
+
+

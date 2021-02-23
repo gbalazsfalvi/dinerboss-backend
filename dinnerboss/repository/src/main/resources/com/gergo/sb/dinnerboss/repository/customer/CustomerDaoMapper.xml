@@ -3,28 +3,51 @@
 <mapper namespace="com.gergo.sb.dinnerboss.repository.customer.CustomerDaoMapper">
 
 
-
     <insert id="create">
-        INSERT INTO CUSTOMER (
-            TITLE,
-            FIRST_NAME,
-            LAST_NAME,
-            EMAIL,
-            PHONE_NUMBER,
-            CREATED,
-            STATUS,
-            PASSWORD
-        )
-        VALUES (
-                   #{title},
-                   #{firstName},
-                   #{lastName},
-                   #{email},
-                   #{phoneNumber},
-                   now(),
-                   0,
-                   #{password})
+        INSERT INTO CUSTOMER (TITLE,
+                              FIRST_NAME,
+                              LAST_NAME,
+                              EMAIL,
+                              PHONE_NUMBER,
+                              CREATED,
+                              STATUS,
+                              PASSWORD)
+        VALUES (#{title},
+                #{firstName},
+                #{lastName},
+                #{email},
+                #{phoneNumber},
+                now(),
+                0,
+                #{password})
     </insert>
+    <insert id="connectCustomerCompany">
+        INSERT INTO CUSTOMER_COMPANY (DATE, CUSTOMER_ID, COMPANY_ID)
+        VALUES
+        <foreach collection="compIds" item="compId" separator=",">
+            (now(),#{id}, #{compId})
+        </foreach>
+    </insert>
+    <update id="modify">
+        UPDATE CUSTOMER
+        SET TITLE        = #{customer.title},
+            FIRST_NAME   = #{customer.firstName},
+            LAST_NAME    = #{customer.lastName},
+            EMAIL        = #{customer.email},
+            PHONE_NUMBER = #{customer.phoneNumber},
+            STATUS       = #{customer.status}
+        WHERE ID = #{customer.id}
+    </update>
+    <delete id="delete">
+        DELETE
+        FROM CUSTOMER
+        WHERE ID = #{id}
+    </delete>
+    <delete id="deleteOwnerRelationship">
+        DELETE
+        FROM CUSTOMER_COMPANY
+        WHERE CUSTOMER_ID = #{id}
+    </delete>
     <select id="getByEmail" resultMap="accountMap">
         SELECT *
         FROM CUSTOMER c WHERE 1=1
@@ -44,11 +67,64 @@
         FROM CUSTOMER c
         <include refid="SEARCH_PARAMS"/>
     </select>
+    <select id="getCompanies" resultMap="companyMap">
+        SELECT *
+        FROM COMPANY c
+        WHERE c.ID IN
+        <foreach collection="compIds" open="(" item="compId" separator="," close=")">#{compId}</foreach>
+
+    </select>
+    <select id="getCompIds" resultType="java.lang.Long">
+        SELECT c.COMPANY_ID
+        FROM CUSTOMER_COMPANY c WHERE
+        1=1
+        <if test="id != null">
+            AND c.CUSTOMER_ID = #{id}
+        </if>
+    </select>
+    <select id="loginAdmin" resultMap="pagedCustomerMap">
+        SELECT *
+        FROM CUSTOMER c
+        WHERE 1 = 1
+
+          AND c.EMAIL = #{email}
+
+
+          AND c.PASSWORD = #{password}
+
+    </select>
+    <select id="getStoreIds" resultType="java.lang.Long">
+        SELECT c.STORE_ID
+        FROM CUSTOMER_STORE c
+        WHERE c.CUSTOMER_ID = #{id}
+
+    </select>
+    <select id="getStores" resultMap="StoreMap">
+        SELECT *
+        FROM STORE s
+        WHERE s.ID IN
+        <foreach collection="storeIds" open="(" item="storeId" separator="," close=")">#{storeId}</foreach>
+
+    </select>
+    <select id="getCustomersByStoreIds" resultMap="accountMap">
+
+    </select>
+    <select id="getCustomerIdsByStoreIds" resultType="java.lang.Long">
+        SELECT CUSTOMER_ID FROM CUSTOMER_STORE
+        WHERE STORE_ID IN
+        <foreach collection="storeIds" open="(" item="storeId" separator="," close=")">#{storeId}
+        </foreach>
+    </select>
 
     <sql id="SEARCH_PARAMS">
         WHERE 1=1
         <if test="param != null and param.email != null">
             AND c.EMAIL LIKE #{param.email}
+        </if>
+        <if test="param != null and param.customerIds != null">
+            AND c.ID IN
+            <foreach collection="param.customerIds" open="(" item="customerId" separator="," close=")">#{customerId}
+            </foreach>
         </if>
         <if test="param != null and param.value != null">
             AND (
@@ -89,5 +165,18 @@
         <result property="email" column="EMAIL"/>
         <result property="lastName" column="LAST_NAME"/>
         <result property="firstName" column="FIRST_NAME"/>
+    </resultMap>
+    <resultMap id="companyMap" type="com.gergo.sb.dinnerboss.serviceapi.service.company.CompanyDO">
+        <id property="id" column="ID"/>
+        <result property="name" column="NAME"/>
+        <result property="founded" column="FOUNDED"/>
+        <result property="address" column="ADDRESS"/>
+    </resultMap>
+    <resultMap id="StoreMap" type="com.gergo.sb.dinnerboss.serviceapi.service.store.StoreDO">
+        <id property="id" column="ID"/>
+        <result property="name" column="NAME"/>
+        <result property="opened" column="OPENED"/>
+        <result property="location" column="LOCATION"/>
+        <result property="phoneNumber" column="PHONE"/>
     </resultMap>
 </mapper>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gergo.sb.dinnerboss.repository.commodity.CommodityDaoMapper">
+
+    <insert id="create">
+        INSERT INTO COMMODITY (NAME,
+                               PURCHASE_PRICE,
+                               UNIT,
+                               WARRANTY,
+                               COMPANY_ID)
+        VALUES (#{name},
+                #{purchasePrice},
+                #{unit},
+                #{warranty},
+                #{compId})
+    </insert>
+    <insert id="createTool">
+        INSERT INTO TOOL (NAME,
+                          COMPANY_ID)
+        VALUES (#{name},
+                #{compId})
+    </insert>
+    <update id="modify">
+        UPDATE COMMODITY
+        SET NAME           = #{commodity.name},
+            PURCHASE_PRICE = #{commodity.purchasePrice},
+            UNIT           = #{commodity.unit},
+            WARRANTY       = #{commodity.warranty},
+            COMPANY_ID     = #{commodity.compId}
+        WHERE ID = #{commodity.id}
+    </update>
+    <delete id="delete">
+        DELETE
+        FROM COMMODITY
+        WHERE ID = #{id}
+    </delete>
+    <delete id="deleteTool">
+        DELETE
+        FROM TOOL
+        WHERE ID = #{id}
+    </delete>
+    <select id="page" resultMap="commodityMap">
+        SELECT *
+        FROM COMMODITY c
+        <include refid="SEARCH_PARAMS"/>
+        <include refid="SORT"/>
+        LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+    </select>
+    <select id="count" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM COMMODITY c
+        <include refid="SEARCH_PARAMS"/>
+    </select>
+    <select id="pageTools" resultMap="commodityMap">
+        SELECT *
+        FROM TOOL c
+        <include refid="SEARCH_PARAMS"/>
+        <include refid="SORT"/>
+        LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+    </select>
+    <select id="countTools" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM TOOL c
+        <include refid="SEARCH_PARAMS"/>
+    </select>
+    <sql id="SEARCH_PARAMS">
+        WHERE 1=1
+        <if test="param != null and param.name != null">
+            AND c.NAME LIKE #{param.name}
+        </if>
+        <if test="param != null and param.compIds != null">
+            AND c.COMPANY_ID IN
+            <foreach collection="param.compIds" open="(" item="compId" separator="," close=")">#{compId}</foreach>
+        </if>
+        <if test="param != null and param.value != null">
+            AND (
+            c.ID LIKE CONCAT('%',#{param.value},'%')
+            OR c.NAME LIKE CONCAT('%',#{param.value},'%')
+            )
+        </if>
+    </sql>
+    <sql id="SORT">
+        <if test="page.orderBy != null">
+            <choose>
+                <when test="page.orderBy == 'name'">
+                    ORDER BY c.NAME
+                </when>
+            </choose>
+        </if>
+        <if test="page.orderBy == 'name'">
+            <choose>
+                <when test="page.direction == 'asc' or page.direction == 'ASC'">ASC</when>
+                <when test="page.direction == 'desc' or page.direction == 'DESC'">DESC</when>
+            </choose>
+        </if>
+    </sql>
+    <resultMap id="commodityMap" type="com.gergo.sb.dinnerboss.serviceapi.service.commodity.CommodityDO">
+        <id property="id" column="ID"/>
+        <result property="name" column="NAME"/>
+        <result property="warranty" column="WARRANTY"/>
+        <result property="unit" column="UNIT"/>
+        <result property="purchasePrice" column="PURCHASE_PRICE"/>
+        <result property="compId" column="COMPANY_ID"/>
+    </resultMap>
+</mapper>

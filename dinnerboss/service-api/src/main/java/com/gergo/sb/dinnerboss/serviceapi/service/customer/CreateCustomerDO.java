@@ -1,5 +1,8 @@
 package com.gergo.sb.dinnerboss.serviceapi.service.customer;
 
+import java.math.BigInteger;
+import java.util.List;
+
 public class CreateCustomerDO {
     private String title;
 
@@ -14,6 +17,8 @@ public class CreateCustomerDO {
     private String password;
 
     private String email;
+
+    private List<Long> compIds;
 
     public CreateCustomerDO() {
     }
@@ -82,5 +87,13 @@ public class CreateCustomerDO {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public List<Long> getCompIds() {
+        return compIds;
+    }
+
+    public void setCompIds(List<Long> compIds) {
+        this.compIds = compIds;
     }
 }

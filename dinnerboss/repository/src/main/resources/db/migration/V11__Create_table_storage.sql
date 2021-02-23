@@ -1,0 +1,7 @@
+CREATE TABLE `STORAGE`
+(
+    `ID`         BIGINT(20)     NOT NULL AUTO_INCREMENT,
+    `STORE_ID`      BIGINT(20) NOT NULL,
+    PRIMARY KEY (`ID`)
+) COLLATE = 'utf8mb4_unicode_ci'
+  ENGINE = InnoDB;

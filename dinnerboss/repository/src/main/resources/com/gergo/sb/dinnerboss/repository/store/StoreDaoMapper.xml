@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gergo.sb.dinnerboss.repository.store.StoreDaoMapper">
+    <insert id="create">
+        INSERT INTO STORE (NAME,
+                              OPENED,
+                              LOCATION,
+                              PHONE,
+                              COMPID)
+        VALUES (#{name},
+                #{opened},
+                #{location},
+                #{phoneNumber},
+                #{compId});
+    </insert>
+    <insert id="assignUsersToStore">
+        INSERT INTO CUSTOMER_STORE (SINCE, ROLE, CUSTOMER_ID, STORE_ID)
+        VALUES
+        <foreach collection="userIds" item="userId" separator=",">
+            (now(),'Alkalmazott',#{userId}, #{id})
+        </foreach>
+    </insert>
+    <update id="modify">
+        UPDATE STORE
+        SET
+            NAME        = #{store.name},
+            OPENED             = #{store.opened},
+            LOCATION     = #{store.location},
+            PHONE     = #{store.phoneNumber},
+            COMPID = #{store.company.id}
+        WHERE ID = #{store.id}
+    </update>
+    <delete id="delete">
+        DELETE FROM STORE
+        WHERE ID = #{id}
+    </delete>
+    <delete id="revokeUsersFromStore">
+        DELETE FROM CUSTOMER_STORE
+        WHERE (CUSTOMER_ID,STORE_ID) IN (
+
+        <foreach collection="userIds" item="userId" separator=",">
+            (#{userId},#{id})
+        </foreach>);
+    </delete>
+    <select id="getById" resultMap="StoreMap">
+        SELECT *
+        FROM STORE s WHERE 1=1
+        <if test="id != null">
+            AND s.ID = #{id}
+        </if>
+    </select>
+    <select id="getCompanyIdByStore" resultType="java.lang.Long">
+        SELECT COMPID
+        FROM STORE s WHERE 1=1
+        <if test="id != null">
+            AND s.ID = #{id}
+        </if>
+    </select>
+    <select id="getCompanyById" resultMap="CompanyMap">
+        SELECT *
+        FROM COMPANY c WHERE 1=1
+        <if test="companyId != null">
+            AND c.ID = #{companyId}
+        </if>
+    </select>
+    <select id="page" resultMap="StoreMap">
+        SELECT *
+        FROM STORE s
+        <include refid="SEARCH_PARAMS"/>
+        <include refid="SORT"/>
+        LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+    </select>
+    <select id="count" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM STORE s
+        <include refid="SEARCH_PARAMS"/>
+    </select>
+    <select id="getStoresByCompId" resultMap="StoreMap">
+        SELECT *
+        FROM STORE s WHERE 1=1
+        <if test="name != null">
+            AND s.NAME = #{name}
+        </if>
+    </select>
+    <select id="getByName" resultMap="StoreMap">
+        SELECT *
+        FROM STORE c WHERE 1=1
+        <if test="name != null">
+            AND c.NAME = #{name}
+        </if>
+    </select>
+    <select id="getUserIds" resultType="java.lang.Long">
+        SELECT c.CUSTOMER_ID
+        FROM CUSTOMER_STORE c WHERE
+        1=1
+        <if test="id != null">
+            AND c.STORE_ID = #{id}
+        </if>
+    </select>
+    <select id="getCustomers"
+            resultMap="customerMap">
+        SELECT *
+        FROM CUSTOMER c
+        WHERE c.ID IN
+        <foreach collection="customerIds" open="(" item="customerId" separator="," close=")">#{customerId}</foreach>
+    </select>
+    <sql id="SEARCH_PARAMS">
+        WHERE 1=1
+        <if test="param != null and param.name != null">
+            AND s.NAME LIKE #{param.name}
+        </if>
+        <if test="param != null and param.compIds != null">
+            AND s.COMPID IN
+            <foreach collection="param.compIds" open="(" item="compId" separator="," close=")">#{compId}</foreach>
+        </if>
+        <if test="param != null and param.compid != null">
+            AND s.COMPID LIKE #{param.compid}
+        </if>
+        <if test="param != null and param.value != null">
+            AND (
+            s.ID LIKE CONCAT('%',#{param.value},'%')
+            OR s.NAME LIKE CONCAT('%',#{param.value},'%')
+            )
+        </if>
+    </sql>
+
+    <sql id="SORT">
+        <if test="page.orderBy != null">
+            <choose>
+                <when test="page.orderBy == 'name'">
+                    ORDER BY s.NAME
+                </when>
+            </choose>
+        </if>
+        <if test="page.orderBy == 'name'">
+            <choose>
+                <when test="page.direction == 'asc' or page.direction == 'ASC'">ASC</when>
+                <when test="page.direction == 'desc' or page.direction == 'DESC'">DESC</when>
+            </choose>
+        </if>
+    </sql>
+    <resultMap id="CompanyMap" type="com.gergo.sb.dinnerboss.serviceapi.service.company.CompanyDO">
+        <id property="id" column="ID"/>
+        <result property="name" column="NAME"/>
+        <result property="founded" column="FOUNDED"/>
+        <result property="address" column="ADDRESS"/>
+    </resultMap>
+    <resultMap id="StoreMap" type="com.gergo.sb.dinnerboss.serviceapi.service.store.StoreDO">
+        <id property="id" column="ID"/>
+        <result property="name" column="NAME"/>
+        <result property="opened" column="OPENED"/>
+        <result property="location" column="LOCATION"/>
+        <result property="phoneNumber" column="PHONE"/>
+    </resultMap>
+    <resultMap id="customerMap" type="com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerProfileDO">
+        <id property="id" column="ID"/>
+        <result property="title" column="TITLE"/>
+        <result property="status" column="STATUS"/>
+        <result property="phoneNumber" column="PHONE_NUMBER"/>
+        <result property="email" column="EMAIL"/>
+        <result property="lastName" column="LAST_NAME"/>
+        <result property="firstName" column="FIRST_NAME"/>
+    </resultMap>
+</mapper>

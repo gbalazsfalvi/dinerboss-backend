@@ -90,7 +90,23 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/GetCustomerByEmailResponse"
-
+  /customer/delete:
+    post:
+      tags:
+        - customer-controller
+      operationId: deleteCustomer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteCustomerRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteCustomerResponse"
 components:
   schemas:
     PageCustomersRequest:
@@ -114,6 +130,24 @@ components:
               $ref: '../common/common.yaml#/components/schemas/name'
             email:
               $ref: '../common/common.yaml#/components/schemas/emailLike'
+            customerIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+            storeIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+    DeleteCustomerRequest:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/orgId'
+    DeleteCustomerResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
     PageCustomersResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
@@ -162,6 +196,7 @@ components:
           properties:
             admin:
               $ref: '#/components/schemas/CustomerProfileDTO'
+
     LoginCustomerResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
@@ -178,6 +213,11 @@ components:
           $ref: '../common/common.yaml#/components/schemas/email'
     CreateCustomerDTO:
       type: object
+      required:
+        - id
+        - firstName
+        - lastName
+        - email
       properties:
         title:
           $ref: '../common/common.yaml#/components/schemas/title'
@@ -193,6 +233,11 @@ components:
           $ref: '../common/common.yaml#/components/schemas/password'
         email:
           $ref: '../common/common.yaml#/components/schemas/email'
+        compIds:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../common/common.yaml#/components/schemas/orgId'
     CustomerProfileDTO:
       type: object
       properties:
@@ -210,3 +255,13 @@ components:
           $ref: '../common/common.yaml#/components/schemas/mobilePhoneNumber'
         email:
           $ref: '../common/common.yaml#/components/schemas/email'
+        companies:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../company/company.yaml#/components/schemas/CompanyDTO'
+        stores:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../store/store.yaml#/components/schemas/StoreDTO'

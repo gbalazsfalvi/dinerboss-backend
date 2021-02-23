@@ -2,12 +2,12 @@ package com.gergo.sb.dinnerboss.springboot.service.customer;
 
 import com.gergo.sb.dinnerboss.serviceapi.service.customer.CreateRemoteCustomerRequest;
 import com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerServiceApi;
+import com.gergo.sb.dinnerboss.serviceapi.service.customer.ModifyRemoteCustomerRequest;
 import com.gergo.sb.dinnerboss.springboot.api.CustomerApiDelegate;
 import com.gergo.sb.dinnerboss.springboot.model.*;
 import com.gergo.sb.dinnerboss.springboot.service.common.PagingMapper;
 import org.springframework.http.ResponseEntity;
 
-import java.util.stream.Collectors;
 
 public class CustomerService implements CustomerApiDelegate {
 
@@ -35,9 +35,29 @@ public class CustomerService implements CustomerApiDelegate {
         var response = customerServiceApi.page(
                 PagingMapper.INSTANCE.map(pageCustomersRequest.getPage()),
                 CustomerMapper.INSTANCE.map(pageCustomersRequest.getSearch()));
-        var data = response.getData().stream()
-                .map(CustomerMapper.INSTANCE::map)
-                .collect(Collectors.toList());
         return ResponseEntity.ok(CustomerMapper.INSTANCE.map(response));
+    }
+
+    @Override
+    public ResponseEntity<ModifyCustomerResponse> modifyCustomer(ModifyCustomerRequest modifyCustomerRequest) {
+        var admin = new ModifyRemoteCustomerRequest(CustomerMapper.INSTANCE.map(modifyCustomerRequest.getCustomer()));
+        var resp = customerServiceApi.modify(admin);
+        var response = new ModifyCustomerResponse();
+        response.setRc(resp.getRc());
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    public ResponseEntity<DeleteCustomerResponse> deleteCustomer(DeleteCustomerRequest deleteCustomerRequest) throws Exception {
+        customerServiceApi.deleteCustomer(deleteCustomerRequest.getId());
+        var response = new DeleteCustomerResponse();
+        response.setRc(0);
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    public ResponseEntity<LoginCustomerResponse> loginCustomer(LoginCustomerRequest request) {
+        var admin = customerServiceApi.loginAdmin(request.getEmail(),request.getPassword());
+        return ResponseEntity.ok(CustomerMapper.INSTANCE.map(admin));
     }
 }

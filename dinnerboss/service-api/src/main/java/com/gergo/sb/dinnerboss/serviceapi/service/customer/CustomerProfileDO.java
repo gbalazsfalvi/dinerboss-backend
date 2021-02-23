@@ -1,5 +1,10 @@
 package com.gergo.sb.dinnerboss.serviceapi.service.customer;
 
+import com.gergo.sb.dinnerboss.serviceapi.service.company.CompanyDO;
+import com.gergo.sb.dinnerboss.serviceapi.service.store.StoreDO;
+
+import java.util.List;
+
 public class CustomerProfileDO {
     private Long id;
 
@@ -15,10 +20,14 @@ public class CustomerProfileDO {
 
     private String email;
 
+    private List<CompanyDO> companies = null;
+
+    private List <StoreDO> stores = null;
+
     public CustomerProfileDO() {
     }
 
-    public CustomerProfileDO(Long id, String title, String firstName, String lastName, Long status, String phoneNumber, String email) {
+    public CustomerProfileDO(Long id, String title, String firstName, String lastName, Long status, String phoneNumber, String email, List<CompanyDO> companies, List<StoreDO> stores) {
         this.id = id;
         this.title = title;
         this.firstName = firstName;
@@ -26,6 +35,8 @@ public class CustomerProfileDO {
         this.status = status;
         this.phoneNumber = phoneNumber;
         this.email = email;
+        this.companies = companies;
+        this.stores = stores;
     }
 
     public Long getId() {
@@ -82,5 +93,21 @@ public class CustomerProfileDO {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public List<CompanyDO> getCompanies() {
+        return companies;
+    }
+
+    public void setCompanies(List<CompanyDO> companies) {
+        this.companies = companies;
+    }
+
+    public List<StoreDO> getStores() {
+        return stores;
+    }
+
+    public void setStores(List<StoreDO> stores) {
+        this.stores = stores;
     }
 }
