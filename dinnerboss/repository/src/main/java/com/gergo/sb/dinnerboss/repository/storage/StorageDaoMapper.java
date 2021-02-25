@@ -6,7 +6,6 @@ import com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerProfileDO;
 import com.gergo.sb.dinnerboss.serviceapi.service.storage.PageRemoteCommRegistrationsSearch;
 import com.gergo.sb.dinnerboss.serviceapi.service.storage.RegisterDO;
 import com.gergo.sb.dinnerboss.serviceapi.service.storage.RemoteCommodityRegDO;
-import com.gergo.sb.dinnerboss.serviceapi.service.store.StoreDO;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
@@ -18,9 +17,9 @@ public interface StorageDaoMapper {
 
     void registerCommodity(RegisterDO request);
 
-    List<RemoteCommodityRegDO> page(@Param("page") PagedRequest page,@Param("param") PageRemoteCommRegistrationsSearch params);
+    List<RemoteCommodityRegDO> page(@Param("page") PagedRequest page, @Param("param") PageRemoteCommRegistrationsSearch params);
 
-    CommodityDO getCommodityById( @Param("comId")  Long comId);
+    CommodityDO getCommodityById(@Param("comId") Long comId);
 
     CustomerProfileDO getCustomerById(@Param("customerId") Long customerId);
 
@@ -28,9 +27,9 @@ public interface StorageDaoMapper {
 
     void registerTool(RegisterDO request);
 
-    List<RemoteCommodityRegDO> pageToolReg(@Param("page")PagedRequest page,@Param("param") PageRemoteCommRegistrationsSearch params);
+    List<RemoteCommodityRegDO> pageToolReg(@Param("page") PagedRequest page, @Param("param") PageRemoteCommRegistrationsSearch params);
 
-    CommodityDO getToolById(@Param("comId")Long comId);
+    CommodityDO getToolById(@Param("comId") Long comId);
 
     List<Long> getCommIdsByStorageId(@Param("storageId") Long storageId);
 
@@ -44,4 +43,5 @@ public interface StorageDaoMapper {
 
     Long getToolOutValues(@Param("comId") Long comId);
 
+    List<Long> getAllByStore(@Param("storeId") Long storeId);
 }

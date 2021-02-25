@@ -125,6 +125,13 @@
             AND c.COM_ID = #{comId} AND c.IN = false;
         </if>
     </select>
+    <select id="getAllByStore" resultType="java.lang.Long">
+        SELECT ID FROM STORAGE s WHERE
+        1=1
+        <if test="storeId != null">
+            AND s.STORE_ID = #{storeId}
+        </if>
+    </select>
     <sql id="SEARCH_PARAMS">
         WHERE 1=1
 

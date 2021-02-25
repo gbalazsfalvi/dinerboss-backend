@@ -26,4 +26,8 @@ public interface StorageDao {
     List<StorageContentDO> listCommodityByStorage(Long storageId);
 
     List<StorageContentDO> listToolByStorage(Long storageId);
+
+    List<Long> getAllByStore(Long storeId);
+
+    List<StorageContentDO> getConsumableCommodities(Long storageId, Long limit);
 }

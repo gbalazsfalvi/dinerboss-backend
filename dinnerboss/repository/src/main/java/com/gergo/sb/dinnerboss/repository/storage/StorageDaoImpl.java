@@ -117,4 +117,22 @@ public class StorageDaoImpl implements StorageDao {
         });
         return data;
     }
+
+    @Override
+    public List<Long> getAllByStore(Long storeId) {
+        Assert.notNull(storeId, "storeId cannot be null!");
+        return storageDaoMapper.getAllByStore(storeId);
+    }
+
+    @Override
+    public List<StorageContentDO> getConsumableCommodities(Long storageId,Long limit) {
+        var list = this.listCommodityByStorage(storageId);
+        var returnList = new ArrayList<StorageContentDO>();
+        list.forEach((a)->{
+            if(a.getTotal()<limit){
+                returnList.add(a);
+            }
+        });
+        return returnList;
+    }
 }

@@ -34,7 +34,9 @@ public interface StorageMapper {
     ListCommodityByStorageRemoteResponse map(ListCommodityByStorageResponse listCommodityByStorageResponse);
     ListCommodityByStorageResponse map(ListCommodityByStorageRemoteResponse listCommodityByStorageRemoteResponse);
 
+    GetConsumableCommoditiesResponse mapToConsumable( ListCommodityByStorageRemoteResponse listCommodityByStorageRemoteResponse);
 
+    GetAllByStoreResponse map(GetAllByStoreRemoteResponse getAllByStoreRemoteResponse);
 
 
 

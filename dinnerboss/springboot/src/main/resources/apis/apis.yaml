@@ -125,3 +125,7 @@ paths:
     $ref: './storage/storage.yaml#/paths/~1storage~1list-commodity-bystorage'
   /storage/list-tool-bystorage:
     $ref: './storage/storage.yaml#/paths/~1storage~1list-tool-bystorage'
+  /storage/getall-by-store:
+    $ref: './storage/storage.yaml#/paths/~1storage~1getall-by-store'
+  /storage/get-consumable-commodities:
+    $ref: './storage/storage.yaml#/paths/~1storage~1get-consumable-commodities'

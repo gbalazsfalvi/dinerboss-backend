@@ -141,6 +141,40 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ListCommodityByStorageResponse"
+  /storage/getall-by-store:
+    post:
+      tags:
+        - storage-controller
+      operationId: getAllByStore
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetAllByStoreRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetAllByStoreResponse"
+  /storage/get-consumable-commodities:
+    post:
+      tags:
+        - storage-controller
+      operationId: getConsumableCommodities
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetConsumableCommoditiesRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetConsumableCommoditiesResponse"
 components:
   schemas:
     CreateStorageRequest:
@@ -280,6 +314,40 @@ components:
         storageId:
           $ref: '../common/common.yaml#/components/schemas/id'
     ListCommodityByStorageResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/StorageContent'
+    GetAllByStoreRequest:
+      type: object
+      properties:
+        storeId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    GetAllByStoreResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+          properties:
+            storeIds:
+              type: array
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+    GetConsumableCommoditiesRequest:
+      type: object
+      properties:
+        storageId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        limit:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+    GetConsumableCommoditiesResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
         - type: object

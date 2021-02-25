@@ -19,4 +19,8 @@ public interface StorageServiceApi {
     ListCommodityByStorageRemoteResponse listCommodityByStorage(Long storageId);
 
     ListCommodityByStorageRemoteResponse listToolByStorage(Long storageId);
+
+    GetAllByStoreRemoteResponse getAllByStore(Long storeId);
+
+    ListCommodityByStorageRemoteResponse getConsumableCommodities(Long storageId,Long limit);
 }

@@ -59,4 +59,16 @@ public class StorageServiceApiImpl implements StorageServiceApi {
         var responseData = storageDao.listToolByStorage(storageId);
         return new ListCommodityByStorageRemoteResponse(0,responseData);
     }
+
+    @Override
+    public GetAllByStoreRemoteResponse getAllByStore(Long storeId) {
+        var responseData = storageDao.getAllByStore(storeId);
+        return new GetAllByStoreRemoteResponse(0,responseData);
+    }
+
+    @Override
+    public ListCommodityByStorageRemoteResponse getConsumableCommodities(Long storageId,Long limit) {
+        var responseData = storageDao.getConsumableCommodities(storageId,limit);
+        return new ListCommodityByStorageRemoteResponse(0,responseData);
+    }
 }

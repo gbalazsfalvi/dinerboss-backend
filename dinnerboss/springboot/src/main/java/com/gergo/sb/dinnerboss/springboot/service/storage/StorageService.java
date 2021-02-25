@@ -71,5 +71,18 @@ public class StorageService implements StorageApiDelegate {
     @Override
     public ResponseEntity<ListCommodityByStorageResponse> listToolByStorage(ListToolByStorageRequest listToolByStorageRequest) throws Exception {
         var response = storageServiceApi.listToolByStorage(listToolByStorageRequest.getStorageId());
-        return ResponseEntity.ok(StorageMapper.INSTANCE.map(response));    }
+        return ResponseEntity.ok(StorageMapper.INSTANCE.map(response));
+    }
+
+    @Override
+    public ResponseEntity<GetAllByStoreResponse> getAllByStore(GetAllByStoreRequest getAllByStoreRequest) {
+        var response = storageServiceApi.getAllByStore(getAllByStoreRequest.getStoreId());
+        return ResponseEntity.ok(StorageMapper.INSTANCE.map(response));
+    }
+
+    @Override
+    public ResponseEntity<GetConsumableCommoditiesResponse> getConsumableCommodities(GetConsumableCommoditiesRequest getConsumableCommoditiesRequest) {
+        var response = storageServiceApi.getConsumableCommodities(getConsumableCommoditiesRequest.getStorageId(),getConsumableCommoditiesRequest.getLimit());
+        return ResponseEntity.ok(StorageMapper.INSTANCE.mapToConsumable(response));
+    }
 }
