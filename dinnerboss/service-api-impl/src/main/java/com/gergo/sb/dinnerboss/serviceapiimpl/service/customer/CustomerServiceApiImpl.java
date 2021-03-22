@@ -75,11 +75,16 @@ public class CustomerServiceApiImpl implements CustomerServiceApi {
             throw new UserExistException();
         }
         var compIds= customerDao.getCompIds(customer.getId());
-        var companies = customerDao.getCompanies(compIds);
-        customer.setCompanies(companies);
+
+        if(compIds.size()!=0){
+            var companies = customerDao.getCompanies(compIds);
+            customer.setCompanies(companies);
+        }
         var storeIds = customerDao.getStoreIds(customer.getId());
-        var stores = customerDao.getStores(storeIds);
-        customer.setStores(stores);
+        if(storeIds.size() != 0){
+            var stores = customerDao.getStores(storeIds);
+            customer.setStores(stores);
+        }
         return new LoginCustomerResponseDO(0,customer);
     }
 

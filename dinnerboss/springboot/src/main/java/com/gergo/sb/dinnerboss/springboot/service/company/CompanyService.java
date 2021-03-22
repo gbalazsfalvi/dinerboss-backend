@@ -78,4 +78,16 @@ public class CompanyService implements CompanyApiDelegate {
         var getResponse = companyServiceApi.getByCompanyId(getByCompanyIdRequest.getCompId());
         return ResponseEntity.ok(CompanyMapper.INSTANCE.map(getResponse));
     }
+
+    @Override
+    public ResponseEntity<GetStoreIncomesResponse> getStoreIncomes(GetStoreIncomesRequest request) {
+        var getResponse = companyServiceApi.getStoreIncomes(request.getStoreIds(),request.getDays());
+        return ResponseEntity.ok(CompanyMapper.INSTANCE.map(getResponse));
+    }
+
+    @Override
+    public ResponseEntity<GetStoreReportsResponse> getStoreReports(GetStoreReportsRequest request) {
+        var getResponse = companyServiceApi.getStoreReports(request.getStoreIds().get(0),request.getDays());
+        return ResponseEntity.ok(CompanyMapper.INSTANCE.maptoStoreRep(getResponse));
+    }
 }

@@ -6,6 +6,7 @@ import com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerProfileDO;
 import com.gergo.sb.dinnerboss.serviceapi.service.storage.PageRemoteCommRegistrationsSearch;
 import com.gergo.sb.dinnerboss.serviceapi.service.storage.RegisterDO;
 import com.gergo.sb.dinnerboss.serviceapi.service.storage.RemoteCommodityRegDO;
+import com.gergo.sb.dinnerboss.serviceapi.service.storage.StorageDO;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
@@ -33,15 +34,17 @@ public interface StorageDaoMapper {
 
     List<Long> getCommIdsByStorageId(@Param("storageId") Long storageId);
 
-    Long getInValues(@Param("comId") Long comId);
+    Long getInValues(@Param("comId") Long comId,@Param("storageId") Long storageId);
 
-    Long getOutValues(@Param("comId") Long a);
+    Long getOutValues(@Param("comId") Long a,@Param("storageId") Long storageId);
 
     List<Long> getToolIdsByStorageId(@Param("storageId") Long storageId);
 
-    Long getToolInValues(@Param("comId") Long comId);
+    Long getToolInValues(@Param("comId") Long comId,@Param("storageId") Long storageId);
 
-    Long getToolOutValues(@Param("comId") Long comId);
+    Long getToolOutValues(@Param("comId") Long comId,@Param("storageId") Long storageId);
 
-    List<Long> getAllByStore(@Param("storeId") Long storeId);
+    List<StorageDO> getAllByStore(@Param("storeIds") List<Long> storeIds);
+
+    StorageDO getById(@Param("id") Long id);
 }

@@ -3,6 +3,8 @@ package com.gergo.sb.dinnerboss.serviceapi.service.storage;
 import com.gergo.sb.dinnerboss.serviceapi.service.common.PagedRequest;
 import com.gergo.sb.dinnerboss.serviceapi.service.common.RemoteBaseResponse;
 
+import java.util.List;
+
 public interface StorageServiceApi {
     RemoteBaseResponse createStorage(Long storeId);
 
@@ -20,7 +22,9 @@ public interface StorageServiceApi {
 
     ListCommodityByStorageRemoteResponse listToolByStorage(Long storageId);
 
-    GetAllByStoreRemoteResponse getAllByStore(Long storeId);
+    GetAllByStoreRemoteResponse getAllByStore(List<Long> storeId);
 
     ListCommodityByStorageRemoteResponse getConsumableCommodities(Long storageId,Long limit);
+
+    StorageDO getById(Long id);
 }

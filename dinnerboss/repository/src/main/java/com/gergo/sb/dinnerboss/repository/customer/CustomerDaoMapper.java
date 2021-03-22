@@ -41,4 +41,10 @@ public interface CustomerDaoMapper {
 
 
     List<Long> getCustomerIdsByStoreIds(@Param("storeIds") List<Long> storeIds);
+
+    CustomerProfileDO getById(Map<String, Object> params);
+
+    void setCheckoutMoney(@Param("id") Long id,@Param("money") Long money);
+
+    void extractCheckoutMoney(@Param("id") Long id,@Param("money") Long money);
 }

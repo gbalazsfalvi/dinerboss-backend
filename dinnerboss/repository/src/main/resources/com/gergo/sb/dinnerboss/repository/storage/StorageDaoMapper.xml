@@ -93,14 +93,14 @@
         SELECT SUM(QUANTITY) FROM COMMODITY_REGISTRATION c WHERE
         1=1
         <if test="comId != null">
-            AND c.COM_ID = #{comId} AND c.IN = true;
+            AND c.COM_ID = #{comId} AND c.IN = true AND c.STORAGE_ID = #{storageId};;
         </if>
     </select>
     <select id="getOutValues" resultType="java.lang.Long">
         SELECT SUM(QUANTITY) FROM COMMODITY_REGISTRATION c WHERE
         1=1
         <if test="comId != null">
-            AND c.COM_ID = #{comId} AND c.IN = false;
+            AND c.COM_ID = #{comId} AND c.IN = false AND c.STORAGE_ID = #{storageId};;
         </if>
     </select>
     <select id="getToolIdsByStorageId" resultType="java.lang.Long">
@@ -115,22 +115,31 @@
         SELECT SUM(QUANTITY) FROM TOOL_REGISTRATION c WHERE
         1=1
         <if test="comId != null">
-            AND c.COM_ID = #{comId} AND c.IN = true;
+            AND c.COM_ID = #{comId} AND c.IN = true AND c.STORAGE_ID = #{storageId};
         </if>
     </select>
     <select id="getToolOutValues" resultType="java.lang.Long">
         SELECT SUM(QUANTITY) FROM TOOL_REGISTRATION c WHERE
         1=1
         <if test="comId != null">
-            AND c.COM_ID = #{comId} AND c.IN = false;
+            AND c.COM_ID = #{comId} AND c.IN = false  AND c.STORAGE_ID = #{storageId};
         </if>
     </select>
-    <select id="getAllByStore" resultType="java.lang.Long">
-        SELECT ID FROM STORAGE s WHERE
+    <select id="getAllByStore" resultMap="storageMap">
+        SELECT * FROM STORAGE s WHERE
         1=1
-        <if test="storeId != null">
-            AND s.STORE_ID = #{storeId}
+        <if test="storeIds != null">
+            AND s.STORE_ID IN
+            <foreach collection="storeIds" open="(" item="storeId" separator="," close=")">#{storeId}
+            </foreach>
         </if>
+    </select>
+    <select id="getById" resultMap="storageMap">
+        SELECT * FROM STORAGE s WHERE
+        1=1
+        <if test="id != null">
+            AND s.ID = #{id}
+        </if>;
     </select>
     <sql id="SEARCH_PARAMS">
         WHERE 1=1
@@ -178,7 +187,7 @@
         <id property="id" column="ID"/>
         <result property="date" column="DATE"/>
         <result property="quantity" column="QUANTITY"/>
-        <result property="in" column="IN"/>
+        <result property="invalue" column="IN"/>
         <result property="storageId" column="STORAGE_ID"/>
         <result property="customerId" column="CUSTOMER_ID"/>
         <result property="comId" column="COM_ID"/>
@@ -190,6 +199,10 @@
         <result property="unit" column="UNIT"/>
         <result property="purchasePrice" column="PURCHASE_PRICE"/>
         <result property="compId" column="COMPANY_ID"/>
+    </resultMap>
+    <resultMap id="storageMap" type="com.gergo.sb.dinnerboss.serviceapi.service.storage.StorageDO">
+        <id property="id" column="ID"/>
+        <result property="store.id" column="STORE_ID"/>
     </resultMap>
     <resultMap id="accountMap" type="com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerProfileDO">
         <id property="id" column="ID"/>

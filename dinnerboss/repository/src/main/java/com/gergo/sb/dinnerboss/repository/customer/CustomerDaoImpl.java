@@ -99,6 +99,25 @@ public class CustomerDaoImpl implements CustomerDao {
     }
 
     @Override
+    public CustomerProfileDO getById(Long id) {
+        Assert.notNull(id, "Id cannot be null!");
+        Map<String, Object> params = Collections.singletonMap("id", id);
+        return customerDaoMapper.getById(params);
+    }
+
+    @Override
+    public void setCheckoutMoney(Long id, Boolean in, Long money) {
+        Assert.notNull(id, "Id cannot be null!");
+        Assert.notNull(in, "in cannot be null!");
+        Assert.notNull(money, "money cannot be null!");
+        if(in){
+            customerDaoMapper.setCheckoutMoney(id,money);
+        }else{
+            customerDaoMapper.extractCheckoutMoney(id,money);
+        }
+    }
+
+    @Override
     public List<Long> getCompIds(Long id) {
         Assert.notNull(id, "id cannot be null!");
         return customerDaoMapper.getCompIds(id);

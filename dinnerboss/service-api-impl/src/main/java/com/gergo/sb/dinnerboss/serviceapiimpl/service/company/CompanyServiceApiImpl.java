@@ -7,6 +7,7 @@ import com.gergo.sb.dinnerboss.serviceapi.service.company.*;
 import com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerProfileDO;
 import com.gergo.sb.dinnerboss.serviceapi.service.customer.PageRemoteCustomerResponse;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class CompanyServiceApiImpl implements CompanyServiceApi {
@@ -84,6 +85,19 @@ public class CompanyServiceApiImpl implements CompanyServiceApi {
         var ownerIds= companyDao.getOwnerIds(compId);
         var owners = companyDao.getOwners(ownerIds);
         return new GetOwnersByIdResponse(0,owners);
+    }
+
+    @Override
+    public StoreIncomeResponse getStoreIncomes(List<Long> storeIds, Long days) {
+        var resp = companyDao.getStoreIncomes(storeIds, days);
+       return new StoreIncomeResponse(0,resp);
+
+    }
+
+    @Override
+    public StoreIncomeResponse getStoreReports(Long storeId, Long days) {
+        var resp = companyDao.getStoreReports(storeId, days);
+        return new StoreIncomeResponse(0,resp);
     }
 
 }

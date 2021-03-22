@@ -18,22 +18,25 @@
     </insert>
     <update id="modify">
         UPDATE COMPANY
-        SET
-            NAME        = #{company.name},
-            FOUNDED             = #{company.founded},
-            ADDRESS     = #{company.address}
+        SET NAME    = #{company.name},
+            FOUNDED = #{company.founded},
+            ADDRESS = #{company.address}
         WHERE ID = #{company.id}
     </update>
     <delete id="removeOwner">
-        DELETE FROM CUSTOMER_COMPANY
-        WHERE CUSTOMER_ID = #{customerId} AND COMPANY_ID= #{companyId}
+        DELETE
+        FROM CUSTOMER_COMPANY
+        WHERE CUSTOMER_ID = #{customerId}
+          AND COMPANY_ID = #{companyId}
     </delete>
     <delete id="delete">
-        DELETE FROM COMPANY
+        DELETE
+        FROM COMPANY
         WHERE ID = #{id}
     </delete>
     <delete id="deleteOwnerRelationship">
-        DELETE FROM CUSTOMER_COMPANY
+        DELETE
+        FROM CUSTOMER_COMPANY
         WHERE COMPANY_ID = #{id}
     </delete>
     <select id="getByName" resultMap="accountMap">
@@ -69,6 +72,26 @@
         FROM CUSTOMER c
         WHERE c.ID IN
         <foreach collection="ownerIds" open="(" item="ownerId" separator="," close=")">#{ownerId}</foreach>
+    </select>
+    <select id="getStoreIncomes" resultMap="StoreIncomeMap">
+        SELECT SUM(INCOME) AS SZUMMA, STORE_ID
+        FROM `REPORT`
+        WHERE `DATE` BETWEEN #{from} AND #{to}
+          AND STORE_ID IN
+        <foreach collection="storeIds" open="(" item="storeId" separator="," close=")">#{storeId}</foreach>
+        GROUP BY STORE_ID
+    </select>
+    <select id="getStoreReports" resultType="java.lang.Long">
+        SELECT SUM(INCOME) AS SZUMMA
+        FROM `REPORT`
+        WHERE `DATE` BETWEEN #{from} AND #{to}
+        AND STORE_ID = #{storeId}
+    </select>
+    <select id="getExpenseValue" resultType="java.lang.Long">
+        SELECT SUM(EXPENSE) AS SZUMMA
+        FROM `REPORT`
+        WHERE `DATE` BETWEEN #{from} AND #{to}
+          AND STORE_ID = #{storeId}
     </select>
     <sql id="SEARCH_PARAMS">
         WHERE 1=1
@@ -121,5 +144,9 @@
         <result property="email" column="EMAIL"/>
         <result property="lastName" column="LAST_NAME"/>
         <result property="firstName" column="FIRST_NAME"/>
+    </resultMap>
+    <resultMap id="StoreIncomeMap" type="com.gergo.sb.dinnerboss.serviceapi.service.company.SeriesDO">
+        <result property="value" column="SZUMMA"/>
+        <result property="name" column="STORE_ID"/>
     </resultMap>
 </mapper>

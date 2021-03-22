@@ -12,6 +12,8 @@
         <mapper class="com.gergo.sb.dinnerboss.repository.store.StoreDaoMapper"/>
         <mapper class="com.gergo.sb.dinnerboss.repository.commodity.CommodityDaoMapper"/>
         <mapper class="com.gergo.sb.dinnerboss.repository.storage.StorageDaoMapper"/>
+        <mapper class="com.gergo.sb.dinnerboss.repository.checkout.CheckoutDaoMapper"/>
+        <mapper class="com.gergo.sb.dinnerboss.repository.report.ReportDaoMapper"/>
     </mappers>
 </configuration>
 

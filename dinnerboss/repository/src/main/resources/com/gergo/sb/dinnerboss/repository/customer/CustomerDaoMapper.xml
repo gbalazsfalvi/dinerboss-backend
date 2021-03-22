@@ -38,6 +38,16 @@
             STATUS       = #{customer.status}
         WHERE ID = #{customer.id}
     </update>
+    <update id="setCheckoutMoney">
+        UPDATE `CHECKOUT`
+        SET MONEY = MONEY + #{money}
+        WHERE ID = #{id};
+    </update>
+    <update id="extractCheckoutMoney">
+        UPDATE `CHECKOUT`
+        SET MONEY = MONEY - #{money}
+        WHERE ID = #{id};
+    </update>
     <delete id="delete">
         DELETE
         FROM CUSTOMER
@@ -114,6 +124,13 @@
         WHERE STORE_ID IN
         <foreach collection="storeIds" open="(" item="storeId" separator="," close=")">#{storeId}
         </foreach>
+    </select>
+    <select id="getById" resultMap="accountMap">
+        SELECT *
+        FROM CUSTOMER c WHERE 1=1
+        <if test="id != null">
+            AND c.ID = #{id}
+        </if>
     </select>
 
     <sql id="SEARCH_PARAMS">

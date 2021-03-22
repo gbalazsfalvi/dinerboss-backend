@@ -70,6 +70,10 @@ paths:
     $ref: './company/company.yaml#/paths/~1company~1assignowners'
   /company/getbycompanyid:
     $ref: './company/company.yaml#/paths/~1company~1getcustomersbyid'
+  /company/stat-store-incomes:
+    $ref: './company/company.yaml#/paths/~1company~1stat-store-incomes'
+  /company/stat-store-reports:
+    $ref: './company/company.yaml#/paths/~1company~1stat-store-reports'
 
   #Store
   /store/page:
@@ -127,5 +131,27 @@ paths:
     $ref: './storage/storage.yaml#/paths/~1storage~1list-tool-bystorage'
   /storage/getall-by-store:
     $ref: './storage/storage.yaml#/paths/~1storage~1getall-by-store'
+  /storage/get-by-id:
+    $ref: './storage/storage.yaml#/paths/~1storage~1get-by-id'
   /storage/get-consumable-commodities:
     $ref: './storage/storage.yaml#/paths/~1storage~1get-consumable-commodities'
+
+  #Checkout
+  /checkout/create:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1create'
+  /checkout/delete:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1delete'
+  /checkout/page:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1page'
+  /checkout/modify:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1modify'
+  /checkout/add-transmission:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1add-transmission'
+  /checkout/page-transmissions:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1page-transmissions'
+
+  #Report
+  /report/create:
+    $ref: './reports/reports.yaml#/paths/~1report~1create'
+  /report/page:
+    $ref: './reports/reports.yaml#/paths/~1report~1page'

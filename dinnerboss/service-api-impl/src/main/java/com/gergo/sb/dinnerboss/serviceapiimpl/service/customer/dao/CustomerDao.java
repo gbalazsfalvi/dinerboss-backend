@@ -35,4 +35,8 @@ public interface CustomerDao {
     void delete(Long id);
 
     CustomerProfileDO loginAdmin(String email, String password);
+
+    CustomerProfileDO getById(Long id);
+
+    void setCheckoutMoney(Long id, Boolean in, Long money);
 }

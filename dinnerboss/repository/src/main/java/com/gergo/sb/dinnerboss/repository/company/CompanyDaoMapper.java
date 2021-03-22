@@ -1,13 +1,12 @@
 package com.gergo.sb.dinnerboss.repository.company;
 
 import com.gergo.sb.dinnerboss.serviceapi.service.common.PagedRequest;
-import com.gergo.sb.dinnerboss.serviceapi.service.company.CompanyDO;
-import com.gergo.sb.dinnerboss.serviceapi.service.company.CompanySearchParams;
-import com.gergo.sb.dinnerboss.serviceapi.service.company.CreateCompanyDO;
+import com.gergo.sb.dinnerboss.serviceapi.service.company.*;
 import com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerProfileDO;
 import com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerSearchParams;
 import org.apache.ibatis.annotations.Param;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
@@ -33,4 +32,10 @@ public interface CompanyDaoMapper {
     void delete(@Param("id")Long id);
 
     void deleteOwnerRelationship(@Param("id") Long id);
+
+    List<SeriesDO> getStoreIncomes(@Param("storeIds") List<Long> storeIds, @Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
+
+    Long getStoreReports( @Param("storeId")Long storeId,@Param("from")LocalDateTime subDate, @Param("to") LocalDateTime actualDate);
+
+    Long getExpenseValue(@Param("storeId") Long storeId,@Param("from") LocalDateTime subDate, @Param("to") LocalDateTime actualDate);
 }

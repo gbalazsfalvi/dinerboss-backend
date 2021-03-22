@@ -76,7 +76,7 @@ public class StorageService implements StorageApiDelegate {
 
     @Override
     public ResponseEntity<GetAllByStoreResponse> getAllByStore(GetAllByStoreRequest getAllByStoreRequest) {
-        var response = storageServiceApi.getAllByStore(getAllByStoreRequest.getStoreId());
+        var response = storageServiceApi.getAllByStore(getAllByStoreRequest.getStoreIds());
         return ResponseEntity.ok(StorageMapper.INSTANCE.map(response));
     }
 
@@ -84,5 +84,14 @@ public class StorageService implements StorageApiDelegate {
     public ResponseEntity<GetConsumableCommoditiesResponse> getConsumableCommodities(GetConsumableCommoditiesRequest getConsumableCommoditiesRequest) {
         var response = storageServiceApi.getConsumableCommodities(getConsumableCommoditiesRequest.getStorageId(),getConsumableCommoditiesRequest.getLimit());
         return ResponseEntity.ok(StorageMapper.INSTANCE.mapToConsumable(response));
+    }
+
+    @Override
+    public ResponseEntity<GetStorageByIdResponse> getStorageById(GetStorageByIdRequest getStorageByIdRequest)  {
+        var resp = storageServiceApi.getById(getStorageByIdRequest.getId());
+        var response = new GetStorageByIdResponse();
+        response.setRc(0);
+        response.setStore(StorageMapper.INSTANCE.map(resp));
+        return ResponseEntity.ok(response);
     }
 }

@@ -11,6 +11,8 @@ import org.mapstruct.factory.Mappers;
 public interface StorageMapper {
     StorageMapper INSTANCE = Mappers.getMapper(StorageMapper.class);
 
+
+
     RegistrationDTO map(RegisterDO registerDO);
 
     RegisterDO map(RegistrationDTO registrationDTO);
@@ -37,6 +39,10 @@ public interface StorageMapper {
     GetConsumableCommoditiesResponse mapToConsumable( ListCommodityByStorageRemoteResponse listCommodityByStorageRemoteResponse);
 
     GetAllByStoreResponse map(GetAllByStoreRemoteResponse getAllByStoreRemoteResponse);
+
+    StorageDO map(StorageDTO storageDTO);
+    StorageDTO map(StorageDO storageDTO);
+
 
 
 

@@ -32,4 +32,14 @@ public interface CompanyMapper {
 
 
     CustomerProfileDO map(CustomerProfileDTO domainDO);
+
+    StoreIncomeDTO map(StoreIncomeDO storeIncomeDO);
+
+    StoreIncomeResponse map ( GetStoreIncomesResponse getStoreIncomesResponse);
+    GetStoreIncomesResponse map ( StoreIncomeResponse getStoreIncomesResponse);
+    GetStoreReportsResponse maptoStoreRep ( StoreIncomeResponse getStoreIncomesResponse);
+
+    SeriesDO map(SeriesDTO seriesDTO);
+    SeriesDTO map(SeriesDO seriesDTO);
+
 }

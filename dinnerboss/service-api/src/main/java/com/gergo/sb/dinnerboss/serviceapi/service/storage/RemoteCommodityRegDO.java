@@ -14,7 +14,7 @@ public class RemoteCommodityRegDO {
 
     private Long quantity;
 
-    private Boolean in;
+    private Boolean invalue;
 
     private CommodityDO commodity;
 
@@ -29,14 +29,24 @@ public class RemoteCommodityRegDO {
     public RemoteCommodityRegDO() {
     }
 
-    public RemoteCommodityRegDO(BigInteger id, LocalDateTime date, Long quantity, Boolean in, CommodityDO commodity, CustomerProfileDO customer, Long storageId) {
+    public RemoteCommodityRegDO(BigInteger id, LocalDateTime date, Long quantity, Boolean invalue, CommodityDO commodity, CustomerProfileDO customer, Long storageId, Long customerId, Long comId) {
         this.id = id;
         this.date = date;
         this.quantity = quantity;
-        this.in = in;
+        this.invalue = invalue;
         this.commodity = commodity;
         this.customer = customer;
         this.storageId = storageId;
+        this.customerId = customerId;
+        this.comId = comId;
+    }
+
+    public BigInteger getId() {
+        return id;
+    }
+
+    public void setId(BigInteger id) {
+        this.id = id;
     }
 
     public LocalDateTime getDate() {
@@ -55,12 +65,12 @@ public class RemoteCommodityRegDO {
         this.quantity = quantity;
     }
 
-    public Boolean getIn() {
-        return in;
+    public Boolean getInvalue() {
+        return invalue;
     }
 
-    public void setIn(Boolean in) {
-        this.in = in;
+    public void setInvalue(Boolean invalue) {
+        this.invalue = invalue;
     }
 
     public CommodityDO getCommodity() {
@@ -85,14 +95,6 @@ public class RemoteCommodityRegDO {
 
     public void setStorageId(Long storageId) {
         this.storageId = storageId;
-    }
-
-    public BigInteger getId() {
-        return id;
-    }
-
-    public void setId(BigInteger id) {
-        this.id = id;
     }
 
     public Long getCustomerId() {

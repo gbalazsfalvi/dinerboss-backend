@@ -5,8 +5,10 @@ import com.gergo.sb.dinnerboss.serviceapi.service.common.PagedRequest;
 import com.gergo.sb.dinnerboss.serviceapi.service.company.CompanyDO;
 import com.gergo.sb.dinnerboss.serviceapi.service.company.CompanySearchParams;
 import com.gergo.sb.dinnerboss.serviceapi.service.company.CreateCompanyDO;
+import com.gergo.sb.dinnerboss.serviceapi.service.company.StoreIncomeDO;
 import com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerProfileDO;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface CompanyDao {
@@ -27,4 +29,8 @@ public interface CompanyDao {
     void removeOwner(Long companyId, Long customerId);
 
     void delete(Long id);
+
+    List<StoreIncomeDO> getStoreIncomes(List<Long> storeIds, Long days);
+
+    List<StoreIncomeDO> getStoreReports(Long storeId, Long days);
 }

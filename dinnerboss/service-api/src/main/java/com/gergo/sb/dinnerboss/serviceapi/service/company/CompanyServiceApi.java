@@ -4,6 +4,7 @@ import com.gergo.sb.dinnerboss.serviceapi.service.common.PagedRequest;
 import com.gergo.sb.dinnerboss.serviceapi.service.common.RemoteBaseResponse;
 import com.gergo.sb.dinnerboss.serviceapi.service.customer.CustomerProfileDO;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface CompanyServiceApi {
@@ -23,4 +24,8 @@ public interface CompanyServiceApi {
     RemoteBaseResponse assignOwners(Long companyId, List<Long> customerIds);
 
     GetOwnersByIdResponse getByCompanyId(Long compId);
+
+    StoreIncomeResponse getStoreIncomes(List<Long> storeIds, Long days);
+
+    StoreIncomeResponse getStoreReports(Long storeId, Long days);
 }

@@ -2,10 +2,7 @@ package com.gergo.sb.dinnerboss.repository.storage;
 
 import com.gergo.sb.dinnerboss.serviceapi.service.common.PagedData;
 import com.gergo.sb.dinnerboss.serviceapi.service.common.PagedRequest;
-import com.gergo.sb.dinnerboss.serviceapi.service.storage.PageRemoteCommRegistrationsSearch;
-import com.gergo.sb.dinnerboss.serviceapi.service.storage.RegisterDO;
-import com.gergo.sb.dinnerboss.serviceapi.service.storage.RemoteCommodityRegDO;
-import com.gergo.sb.dinnerboss.serviceapi.service.storage.StorageContentDO;
+import com.gergo.sb.dinnerboss.serviceapi.service.storage.*;
 import com.gergo.sb.dinnerboss.serviceapiimpl.service.storage.StorageDao;
 import org.springframework.util.Assert;
 
@@ -76,8 +73,8 @@ public class StorageDaoImpl implements StorageDao {
         var commodityIds = storageDaoMapper.getCommIdsByStorageId(storageId);
         List<StorageContentDO> data = new ArrayList<StorageContentDO>();
         commodityIds.forEach((a) -> {
-            var inValues = storageDaoMapper.getInValues(a);
-            var outValues = storageDaoMapper.getOutValues(a);
+            var inValues = storageDaoMapper.getInValues(a,storageId);
+            var outValues = storageDaoMapper.getOutValues(a,storageId);
             var totalCount = inValues;
             if (outValues != null) {
                 totalCount = inValues - outValues;
@@ -89,7 +86,9 @@ public class StorageDaoImpl implements StorageDao {
             var storageContent = new StorageContentDO();
             storageContent.setTotal(totalCount);
             storageContent.setCommodity(commodity);
-            data.add(storageContent);
+            if(commodity!=null){
+                data.add(storageContent);
+            }
         });
         return data;
     }
@@ -100,8 +99,8 @@ public class StorageDaoImpl implements StorageDao {
         var commodityIds = storageDaoMapper.getToolIdsByStorageId(storageId);
         List<StorageContentDO> data = new ArrayList<StorageContentDO>();
         commodityIds.forEach((a) -> {
-            var inValues = storageDaoMapper.getToolInValues(a);
-            var outValues = storageDaoMapper.getToolOutValues(a);
+            var inValues = storageDaoMapper.getToolInValues(a,storageId);
+            var outValues = storageDaoMapper.getToolOutValues(a,storageId);
             var totalCount = inValues;
             if (outValues != null) {
                 totalCount = inValues - outValues;
@@ -119,9 +118,9 @@ public class StorageDaoImpl implements StorageDao {
     }
 
     @Override
-    public List<Long> getAllByStore(Long storeId) {
-        Assert.notNull(storeId, "storeId cannot be null!");
-        return storageDaoMapper.getAllByStore(storeId);
+    public List<StorageDO> getAllByStore(List<Long> storeIds) {
+        Assert.notNull(storeIds, "storeId cannot be null!");
+        return storageDaoMapper.getAllByStore(storeIds);
     }
 
     @Override
@@ -134,5 +133,10 @@ public class StorageDaoImpl implements StorageDao {
             }
         });
         return returnList;
+    }
+
+    @Override
+    public StorageDO getById(Long id) {
+        return storageDaoMapper.getById(id);
     }
 }

@@ -3,9 +3,11 @@ package com.gergo.sb.dinnerboss.springboot.config;
 import com.gergo.sb.dinnerboss.repository.admin.AdminDaoMapper;
 import com.gergo.sb.dinnerboss.repository.admin.AdminSessionDaoMapper;
 import com.gergo.sb.dinnerboss.repository.auth.AuthDaoMapper;
+import com.gergo.sb.dinnerboss.repository.checkout.CheckoutDaoMapper;
 import com.gergo.sb.dinnerboss.repository.commodity.CommodityDaoMapper;
 import com.gergo.sb.dinnerboss.repository.company.CompanyDaoMapper;
 import com.gergo.sb.dinnerboss.repository.customer.CustomerDaoMapper;
+import com.gergo.sb.dinnerboss.repository.report.ReportDaoMapper;
 import com.gergo.sb.dinnerboss.repository.storage.StorageDaoMapper;
 import com.gergo.sb.dinnerboss.repository.store.StoreDaoMapper;
 import org.apache.ibatis.session.SqlSessionFactory;
@@ -93,5 +95,13 @@ public class DbConfig {
     @Bean
     public StorageDaoMapper storageDaoMapper(SqlSessionTemplate sqlSessionTemplate) {
         return sqlSessionTemplate.getMapper(StorageDaoMapper.class);
+    }
+    @Bean
+    public CheckoutDaoMapper checkoutDaoMapper(SqlSessionTemplate sqlSessionTemplate) {
+        return sqlSessionTemplate.getMapper(CheckoutDaoMapper.class);
+    }
+    @Bean
+    public ReportDaoMapper reportDaoMapper(SqlSessionTemplate sqlSessionTemplate) {
+        return sqlSessionTemplate.getMapper(ReportDaoMapper.class);
     }
 }

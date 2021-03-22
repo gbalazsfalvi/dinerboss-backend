@@ -5,14 +5,15 @@ import java.util.List;
 public class GetAllByStoreRemoteResponse {
 
     private Integer rc;
-    private List<Long> storeIds = null;
+
+    private List<StorageDO> stores = null;
 
     public GetAllByStoreRemoteResponse() {
     }
 
-    public GetAllByStoreRemoteResponse(Integer rc, List<Long> storeIds) {
+    public GetAllByStoreRemoteResponse(Integer rc, List<StorageDO> stores) {
         this.rc = rc;
-        this.storeIds = storeIds;
+        this.stores = stores;
     }
 
     public Integer getRc() {
@@ -23,11 +24,11 @@ public class GetAllByStoreRemoteResponse {
         this.rc = rc;
     }
 
-    public List<Long> getStoreIds() {
-        return storeIds;
+    public List<StorageDO> getStores() {
+        return stores;
     }
 
-    public void setStoreIds(List<Long> storeIds) {
-        this.storeIds = storeIds;
+    public void setStores(List<StorageDO> stores) {
+        this.stores = stores;
     }
 }
