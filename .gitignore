@@ -1,0 +1,7 @@
+# Build output and IDE settings
+target/
+out/
+.idea/
+
+# Local configuration overrides
+application-local.properties
